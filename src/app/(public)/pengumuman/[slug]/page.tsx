@@ -24,16 +24,21 @@ export default async function AnnouncementDetailPage({
     .filter(Boolean);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-12">
-      <Link
-        href="/#pengumuman"
-        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#0F5132] hover:underline"
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        <span>Kembali ke Beranda</span>
-      </Link>
+    <div>
+      <div className="bg-pesantren-pattern border-b-4 border-[#B45309] px-4 py-5 text-white md:px-6">
+        <div className="mx-auto max-w-3xl">
+          <Link
+            href="/#pengumuman"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#FEF3C7] hover:underline"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Kembali ke Beranda</span>
+          </Link>
+        </div>
+      </div>
 
-      <article className="mt-4 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+      <div className="mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-10">
+        <article className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#52525B]">
           {item.isPinned ? (
             <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2.5 py-1 font-semibold text-[#B45309]">
@@ -84,7 +89,8 @@ export default async function AnnouncementDetailPage({
             )}
           </div>
         ) : null}
-      </article>
+        </article>
+      </div>
     </div>
   );
 }

@@ -69,6 +69,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+.bg-pesantren-pattern {
+  background-color: #0f5132;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(180, 83, 9, 0.18), transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(232, 243, 238, 0.12), transparent 42%),
+    url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M24 4L44 24L24 44L4 24Z'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
 .safe-top {
   padding-top: env(safe-area-inset-top);
 }

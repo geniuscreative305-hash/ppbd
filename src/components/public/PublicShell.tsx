@@ -51,7 +51,7 @@ export function PublicShell({
   return (
     <div className="flex min-h-dvh flex-col bg-[#FAF9F6] text-[#18181B]">
       {/* Sticky Header (max 56px on mobile, clean full header on desktop) */}
-      <header className="safe-top sticky top-0 z-40 border-b border-zinc-200/90 bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur">
+      <header className="safe-top sticky top-0 z-40 border-t-[3px] border-t-[#0F5132] border-b border-zinc-200/90 bg-white/95 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 md:h-16 md:px-6">
           <Link
             href="/"
@@ -170,13 +170,6 @@ export function PublicShell({
                 <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
                 <span>Hubungi Panitia via WhatsApp</span>
               </a>
-              <Link
-                href="/admin/login"
-                onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-[#52525B]"
-              >
-                Masuk Panel Admin Panitia
-              </Link>
             </div>
           </div>
         ) : null}
@@ -186,49 +179,44 @@ export function PublicShell({
       <main className="pb-mobile-nav flex-1">{children}</main>
 
       {/* Footer */}
-      <footer className="pb-mobile-nav border-t border-zinc-200 bg-white">
+      <footer className="pb-mobile-nav border-t-4 border-[#B45309] bg-[#0B3D26] text-white">
         <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 md:grid-cols-3 md:px-6">
           <div className="min-w-0">
-            <p className="text-base font-bold text-[#0F5132]">
+            <p className="text-base font-bold text-white">
               {identity.institutionName}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+            <p className="mt-2 text-sm leading-relaxed text-[#E8F3EE]/85">
               {identity.address}
             </p>
-            <p className="mt-3 text-xs text-[#52525B]">
+            <p className="mt-3 text-xs text-[#E8F3EE]/70">
               Jam layanan: {contactWa.officeHours}
             </p>
           </div>
 
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#18181B]">Akses Cepat</p>
-            <ul className="mt-3 space-y-2 text-sm text-[#52525B]">
+            <p className="text-sm font-bold text-white">Akses Cepat</p>
+            <ul className="mt-3 space-y-2 text-sm text-[#E8F3EE]/85">
               <li>
-                <Link href="/daftar" className="hover:text-[#0F5132] hover:underline">
+                <Link href="/daftar" className="hover:text-white hover:underline">
                   Formulir Pendaftaran Santri
                 </Link>
               </li>
               <li>
-                <Link href="/cek-status" className="hover:text-[#0F5132] hover:underline">
+                <Link href="/cek-status" className="hover:text-white hover:underline">
                   Cek Status Pendaftaran
                 </Link>
               </li>
               <li>
-                <Link href="/portal" className="hover:text-[#0F5132] hover:underline">
+                <Link href="/portal" className="hover:text-white hover:underline">
                   Portal Login Santri
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin/login" className="hover:text-[#0F5132] hover:underline">
-                  Panel Admin Panitia
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#18181B]">Bantuan Panitia</p>
-            <p className="mt-2 text-sm text-[#52525B]">
+            <p className="text-sm font-bold text-white">Bantuan Panitia</p>
+            <p className="mt-2 text-sm text-[#E8F3EE]/85">
               Ada kendala saat mengisi data atau lupa PIN? Hubungi sekretariat
               panitia langsung lewat WhatsApp.
             </p>
@@ -236,14 +224,14 @@ export function PublicShell({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#0F5132] bg-[#E8F3EE] px-4 text-sm font-semibold text-[#0F5132] transition-colors hover:bg-[#0F5132] hover:text-white"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#E8F3EE] px-4 text-sm font-semibold text-[#0F5132] transition-colors hover:bg-white"
             >
               <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
               <span>Chat {contactWa.committeeName}</span>
             </a>
           </div>
         </div>
-        <div className="border-t border-zinc-200 px-4 py-4 text-center text-xs text-[#52525B]">
+        <div className="border-t border-white/15 px-4 py-4 text-center text-xs text-[#E8F3EE]/75">
           &copy; {new Date().getFullYear()} {identity.institutionName}. Sistem
           Penerimaan Santri Baru Online.
         </div>

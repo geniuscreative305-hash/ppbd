@@ -59,7 +59,19 @@ export default async function VerificationPage({
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-10 md:px-6 md:py-14">
+    <div>
+      <section className="bg-pesantren-pattern border-b-4 border-[#B45309] text-white">
+        <div className="mx-auto max-w-xl px-4 py-6 md:px-6">
+          <p className="text-xs font-bold text-[#FEF3C7]">
+            VERIFIKASI DOKUMEN RESMI
+          </p>
+          <p className="mt-0.5 text-sm text-[#E8F3EE]/90">
+            Validasi keaslian kode QR Bukti Pendaftaran dan Surat Keterangan Diterima.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-xl px-4 py-8 md:px-6 md:py-12">
       {record ? (
         <div className="rounded-2xl border border-[#B7DFC8] bg-white p-6 sm:p-8">
           <div className="flex items-start gap-3">
@@ -151,6 +163,7 @@ export default async function VerificationPage({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

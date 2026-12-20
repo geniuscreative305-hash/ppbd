@@ -27,53 +27,57 @@ export default async function DaftarPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-12">
-      <div className="mb-6">
-        <p className="text-xs font-bold text-[#0F5132]">
-          TAHUN AJARAN {yearLabel} • PENDAFTARAN GRATIS
-        </p>
-        <h1 className="mt-1 text-[clamp(1.5rem,3vw,2rem)] font-extrabold tracking-tight text-[#18181B]">
-          Formulir Pendaftaran Santri Baru
-        </h1>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#52525B]">
-          Siapkan Kartu Keluarga sebelum mengisi. Draf sementara tersimpan
-          selama tab ini terbuka dan dihapus otomatis begitu pendaftaran dikirim.
-        </p>
-      </div>
-
-      {!isOpen ? (
-        <div className="rounded-2xl border border-amber-200 bg-white p-6 sm:p-8">
-          <h2 className="text-lg font-bold text-[#B45309]">
-            Pendaftaran Sedang Ditutup
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-            {cms.landingContent.closedNotice}
+    <div>
+      <section className="bg-pesantren-pattern border-b-4 border-[#B45309] text-white">
+        <div className="mx-auto max-w-3xl px-4 py-7 md:px-6 md:py-9">
+          <p className="text-xs font-bold text-[#FEF3C7]">
+            TAHUN AJARAN {yearLabel} • PENDAFTARAN GRATIS
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0F5132] px-5 text-sm font-semibold text-white hover:bg-[#0B3D26]"
-            >
-              <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
-              <span>Hubungi Panitia</span>
-            </a>
-            <Link
-              href="/portal"
-              className="inline-flex min-h-[46px] items-center rounded-lg border border-zinc-300 px-5 text-sm font-semibold text-[#18181B]"
-            >
-              Masuk Portal Santri
-            </Link>
-          </div>
+          <h1 className="mt-1 text-[clamp(1.5rem,3vw,2rem)] font-extrabold tracking-tight text-white">
+            Formulir Pendaftaran Santri Baru
+          </h1>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#E8F3EE]/90">
+            Siapkan Kartu Keluarga sebelum mengisi. Draf sementara tersimpan
+            selama tab ini terbuka dan dihapus otomatis begitu pendaftaran dikirim.
+          </p>
         </div>
-      ) : (
-        <RegistrationWizard
-          academicYearLabel={yearLabel}
-          committeeWa={cms.contactWa.whatsappNumber}
-          institutionName={cms.siteIdentity.institutionName}
-        />
-      )}
+      </section>
+
+      <div className="mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-10">
+        {!isOpen ? (
+          <div className="rounded-2xl border border-amber-200 bg-white p-6 sm:p-8">
+            <h2 className="text-lg font-bold text-[#B45309]">
+              Pendaftaran Sedang Ditutup
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+              {cms.landingContent.closedNotice}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0F5132] px-5 text-sm font-semibold text-white hover:bg-[#0B3D26]"
+              >
+                <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
+                <span>Hubungi Panitia</span>
+              </a>
+              <Link
+                href="/portal"
+                className="inline-flex min-h-[46px] items-center rounded-lg border border-zinc-300 px-5 text-sm font-semibold text-[#18181B]"
+              >
+                Masuk Portal Santri
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <RegistrationWizard
+            academicYearLabel={yearLabel}
+            committeeWa={cms.contactWa.whatsappNumber}
+            institutionName={cms.siteIdentity.institutionName}
+          />
+        )}
+      </div>
     </div>
   );
 }

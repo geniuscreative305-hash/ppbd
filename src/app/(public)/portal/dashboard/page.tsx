@@ -120,8 +120,20 @@ export default async function PortalDashboardPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 md:px-6 md:py-10">
-      <PortalDashboardClient data={payload} />
+    <div>
+      <div className="bg-pesantren-pattern border-b-4 border-[#B45309] px-4 py-5 text-white md:px-6">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-xs font-bold text-[#FEF3C7]">
+            DASHBOARD PORTAL SANTRI
+          </p>
+          <p className="mt-0.5 text-sm text-[#E8F3EE]/90">
+            Kelola biodata, berkas pendukung, dan cetak dokumen resmi PPDB.
+          </p>
+        </div>
+      </div>
+      <div className="mx-auto max-w-4xl px-4 py-8 md:px-6 md:py-10">
+        <PortalDashboardClient data={payload} />
+      </div>
     </div>
   );
 }

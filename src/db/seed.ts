@@ -1,6 +1,9 @@
-import "dotenv/config";
+import { config } from "dotenv";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
+
+config({ path: ".env.local" });
+config();
 import { getDb } from "./index";
 import {
   academicYears,
