@@ -25,6 +25,8 @@ interface AdminShellProps {
   adminName: string;
   adminEmail: string;
   adminRole: AdminRole;
+  logoUrl?: string | null;
+  shortName?: string;
   children: React.ReactNode;
 }
 
@@ -85,6 +87,8 @@ export function AdminShell({
   adminName,
   adminEmail,
   adminRole,
+  logoUrl,
+  shortName = "PP Jamanis",
   children,
 }: AdminShellProps) {
   const pathname = usePathname();
@@ -137,15 +141,25 @@ export function AdminShell({
       <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-200 bg-white lg:flex">
         <div className="border-b border-zinc-200 px-5 py-4">
           <Link href="/admin/dashboard" className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F5132] text-xs font-extrabold text-white"
-            >
-              PPJ
-            </span>
+            {logoUrl ? (
+              <img
+                src={logoUrl}
+                alt={`Logo ${shortName}`}
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-lg border border-zinc-200 bg-white object-contain"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F5132] text-xs font-extrabold text-white"
+              >
+                PPJ
+              </span>
+            )}
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-[#18181B]">
-                Admin PP Jamanis
+                Admin {shortName}
               </p>
               <p className="truncate text-[11px] font-semibold text-[#0F5132]">
                 {adminRole === "SUPER_ADMIN" ? "Super Admin" : "Verifikator"}
@@ -183,12 +197,22 @@ export function AdminShell({
       {/* Mobile Header */}
       <header className="safe-top sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-zinc-200 bg-white px-4 lg:hidden">
         <Link href="/admin/dashboard" className="flex min-w-0 items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F5132] text-xs font-extrabold text-white"
-          >
-            PPJ
-          </span>
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={`Logo ${shortName}`}
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0 rounded-lg border border-zinc-200 bg-white object-contain"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F5132] text-xs font-extrabold text-white"
+            >
+              PPJ
+            </span>
+          )}
           <span className="truncate text-sm font-bold text-[#18181B]">
             Panel Admin
           </span>

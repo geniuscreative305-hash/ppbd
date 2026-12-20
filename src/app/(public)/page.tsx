@@ -125,13 +125,26 @@ export default async function LandingPage() {
             ) : (
               <div className="rounded-2xl border border-white/20 bg-[#0B3D26]/85 p-6 shadow-lg backdrop-blur-sm sm:p-7">
                 <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#FDE68A]">
-                      [LOGO PP JAMANIS]
-                    </p>
-                    <p className="mt-0.5 text-base font-bold text-white">
-                      {cms.siteIdentity.institutionName}
-                    </p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    {cms.siteIdentity.logoUrl ? (
+                      <img
+                        src={cms.siteIdentity.logoUrl}
+                        alt={`Logo ${cms.siteIdentity.institutionName}`}
+                        width={44}
+                        height={44}
+                        className="h-11 w-11 shrink-0 rounded-lg border border-white/20 bg-white object-contain p-0.5"
+                      />
+                    ) : null}
+                    <div className="min-w-0">
+                      {!cms.siteIdentity.logoUrl ? (
+                        <p className="text-xs font-bold text-[#FDE68A]">
+                          [LOGO PP JAMANIS]
+                        </p>
+                      ) : null}
+                      <p className="mt-0.5 text-base font-bold text-white">
+                        {cms.siteIdentity.institutionName}
+                      </p>
+                    </div>
                   </div>
                   <span className="shrink-0 rounded-lg bg-[#FEF3C7] px-2.5 py-1 text-xs font-bold text-[#B45309]">
                     Gratis Daftar

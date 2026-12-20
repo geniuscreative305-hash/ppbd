@@ -225,4 +225,5 @@ ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 - 2026-12-20: Implementasi lengkap 6 modul PPDB & CMS (Landing Page RSC, Formulir 4 Tahap + 2-Step Upload, Cek Status tersamar, Portal Santri + 3 PDF QR, Verifikasi Dokumen QR, dan Panel Admin RBAC lengkap), lulus `tsc --noEmit` dan `npm run build`.
 - 2026-12-20: Konfigurasi `drizzle.config.ts` dan `src/db/seed.ts` diperbarui untuk memuat `.env.local` terlebih dahulu (dengan fallback `.env`) agar migrasi dan seeder langsung membaca `DATABASE_URL` lokal.
 - 2026-12-20: Tautan `/admin/login` dihapus dari menu mobile & footer publik; ditambahkan rute pintu masuk panitia `/portalppdb` dan `/prtalppdb` ke `/admin`; serta penguatan visual publik (Hero Zamrud Tua bermotif geometris halus, seksi statistik `#F3EFE6`, seksi alur `#E8F3EE`, pita header sub-halaman, dan footer Zamrud Gelap `#0B3D26`).
+- 2026-12-20: Penambahan `generateMetadata()` dinamis di `src/app/layout.tsx` untuk Favicon tab browser & OpenGraph preview WhatsApp (`og:image`, `og:title`, `og:description`) dari logo CMS, sinkronisasi logo di `AdminShell` dan kartu Hero, serta `revalidatePath("/", "layout")` saat menyimpan CMS.
 

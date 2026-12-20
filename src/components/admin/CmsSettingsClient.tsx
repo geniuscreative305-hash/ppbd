@@ -181,7 +181,8 @@ export function CmsSettingsClient({ initial }: { initial: AllCmsSettings }) {
             <div className="rounded-xl border border-zinc-200 bg-[#FAF9F6] p-4">
               <p className="text-sm font-bold">Logo Resmi Pesantren</p>
               <p className="mt-0.5 text-xs text-[#52525B]">
-                JPG atau PNG maks 2 MB. Kosongkan untuk memakai inisial PPJ.
+                JPG atau PNG maks 2 MB. Dipakai di Header Web, Ikon Tab Browser
+                (Favicon), Panel Admin, dan Preview Link WhatsApp.
               </p>
               {siteIdentity.logoUrl ? (
                 <img

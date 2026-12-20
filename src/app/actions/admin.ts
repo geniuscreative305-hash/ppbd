@@ -1115,7 +1115,7 @@ export async function adminSaveCmsSettingsAction(
 
     invalidateCmsCaches();
     revalidatePath("/admin/cms");
-    revalidatePath("/");
+    revalidatePath("/", "layout");
     return { ok: true };
   } catch (err) {
     return {

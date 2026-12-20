@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { ToastProvider } from "@/components/ui/ToastProvider";
+import { getCmsSettings } from "@/lib/queries";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -10,14 +11,60 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "PPDB Online Pondok Pesantren Jamanis",
-    template: "%s | PPDB PP Jamanis",
-  },
-  description:
-    "Sistem Pendaftaran Santri Baru Online, Cek Status Pendaftaran, dan Portal Santri Pondok Pesantren Jamanis.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getCmsSettings();
+  const appUrl =
+    process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://ppbd.vercel.app";
+
+  let metadataBase: URL | undefined;
+  try {
+    metadataBase = new URL(appUrl);
+  } catch {
+    metadataBase = undefined;
+  }
+
+  const titleDefault = `${cms.siteIdentity.tagline} ${cms.siteIdentity.institutionName}`;
+  const description = cms.landingContent.heroSubtitle;
+  const logoUrl = cms.siteIdentity.logoUrl;
+  const ogImage = logoUrl || cms.siteIdentity.bannerUrl;
+
+  return {
+    metadataBase,
+    title: {
+      default: titleDefault,
+      template: `%s | ${cms.siteIdentity.shortName}`,
+    },
+    description,
+    icons: logoUrl
+      ? {
+          icon: [{ url: logoUrl }],
+          shortcut: [{ url: logoUrl }],
+          apple: [{ url: logoUrl }],
+        }
+      : undefined,
+    openGraph: {
+      title: titleDefault,
+      description,
+      siteName: cms.siteIdentity.institutionName,
+      locale: "id_ID",
+      type: "website",
+      images: ogImage
+        ? [
+            {
+              url: ogImage,
+              alt: `Logo ${cms.siteIdentity.institutionName}`,
+            },
+          ]
+        : undefined,
+    },
+    twitter: {
+      card: "summary",
+      title: titleDefault,
+      description,
+      images: ogImage ? [ogImage] : undefined,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
