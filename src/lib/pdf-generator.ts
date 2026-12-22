@@ -169,28 +169,20 @@ async function drawLetterhead(
   const { width, height } = page.getSize();
   const topY = height - 48;
 
-  // Top emerald accent bar
-  page.drawRectangle({
-    x: 0,
-    y: height - 10,
-    width,
-    height: 10,
-    color: EMERALD,
-  });
-
   const letterheadImg = await embedImageFromUrl(
     pdfDoc,
     cms.letterheadPdf.letterheadImageUrl
   );
 
   if (letterheadImg) {
-    const maxW = width - 88;
-    const maxH = 105;
+    // Full-width A4 official letterhead without duplicate top bar or divider lines
+    const maxW = width - 56;
+    const maxH = 115;
     const scale = Math.min(maxW / letterheadImg.width, maxH / letterheadImg.height);
     const drawW = letterheadImg.width * scale;
     const drawH = letterheadImg.height * scale;
     const drawX = (width - drawW) / 2;
-    const drawY = height - 22 - drawH;
+    const drawY = height - 20 - drawH;
 
     page.drawImage(letterheadImg, {
       x: drawX,
@@ -199,16 +191,17 @@ async function drawLetterhead(
       height: drawH,
     });
 
-    const dividerY = drawY - 8;
-    page.drawLine({
-      start: { x: 44, y: dividerY },
-      end: { x: width - 44, y: dividerY },
-      thickness: 1.2,
-      color: EMERALD,
-    });
-
-    return dividerY - 22;
+    return drawY - 24;
   }
+
+  // Top emerald accent bar (used only for text-based letterhead fallback)
+  page.drawRectangle({
+    x: 0,
+    y: height - 10,
+    width,
+    height: 10,
+    color: EMERALD,
+  });
 
   const line1 = sanitizePdfText(cms.letterheadPdf.headerLine1);
   const line2 = sanitizePdfText(cms.letterheadPdf.headerLine2);
@@ -764,17 +757,9 @@ export async function generateKartuSantriPdf(params: {
     const boxX = 14;
     const boxY = cardH - 44;
     const boxSize = 34;
-    page.drawRectangle({
-      x: boxX,
-      y: boxY,
-      width: boxSize,
-      height: boxSize,
-      color: WHITE,
-    });
-    const innerMax = 30;
     const scale = Math.min(
-      innerMax / cardLogoImg.width,
-      innerMax / cardLogoImg.height
+      boxSize / cardLogoImg.width,
+      boxSize / cardLogoImg.height
     );
     const drawW = cardLogoImg.width * scale;
     const drawH = cardLogoImg.height * scale;
