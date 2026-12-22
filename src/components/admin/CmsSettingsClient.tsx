@@ -23,7 +23,7 @@ export function CmsSettingsClient({ initial }: { initial: AllCmsSettings }) {
   const [contactWa, setContactWa] = useState(initial.contactWa);
 
   async function handleAssetUpload(
-    field: "logoUrl" | "bannerUrl",
+    field: "logoUrl" | "bannerUrl" | "letterheadImageUrl" | "cardLogoUrl",
     file: File | null
   ) {
     if (!file) return;
@@ -45,7 +45,11 @@ export function CmsSettingsClient({ initial }: { initial: AllCmsSettings }) {
           tone: "error",
         });
       } else {
-        setSiteIdentity((prev) => ({ ...prev, [field]: body.url! }));
+        if (field === "logoUrl" || field === "bannerUrl") {
+          setSiteIdentity((prev) => ({ ...prev, [field]: body.url! }));
+        } else {
+          setLetterheadPdf((prev) => ({ ...prev, [field]: body.url! }));
+        }
         notify({
           title: "Gambar diunggah, klik Simpan untuk menerapkannya",
           tone: "success",
@@ -591,6 +595,114 @@ export function CmsSettingsClient({ initial }: { initial: AllCmsSettings }) {
                 }
                 className="mt-1 min-h-[46px] w-full rounded-lg border border-zinc-300 px-3"
               />
+            </div>
+          </div>
+
+          <div className="grid gap-4 border-t border-zinc-200 pt-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-zinc-200 bg-[#FAF9F6] p-4">
+              <p className="text-sm font-bold">Gambar Kop Surat (Opsional)</p>
+              <p className="mt-0.5 text-xs text-[#52525B]">
+                JPG atau PNG rasio lebar (contoh 1200x260 px, maks 2 MB). Jika
+                diunggah, menggantikan kop teks pada Bukti Pendaftaran & Surat
+                Diterima.
+              </p>
+              {letterheadPdf.letterheadImageUrl ? (
+                <img
+                  src={letterheadPdf.letterheadImageUrl}
+                  alt="Preview gambar kop surat"
+                  width={320}
+                  height={80}
+                  className="mt-3 max-h-24 w-full rounded-lg border border-zinc-200 bg-white object-contain p-1"
+                />
+              ) : null}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 text-xs font-semibold">
+                  <UploadSimple size={16} aria-hidden="true" />
+                  <span>
+                    {uploadingAsset === "letterheadImageUrl"
+                      ? "Mengunggah..."
+                      : "Unggah Kop Surat"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png"
+                    className="sr-only"
+                    onChange={(e) =>
+                      handleAssetUpload(
+                        "letterheadImageUrl",
+                        e.target.files?.[0] ?? null
+                      )
+                    }
+                  />
+                </label>
+                {letterheadPdf.letterheadImageUrl ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLetterheadPdf({
+                        ...letterheadPdf,
+                        letterheadImageUrl: null,
+                      })
+                    }
+                    className="min-h-[42px] rounded-lg px-2.5 text-xs font-semibold text-red-700"
+                  >
+                    Hapus
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-zinc-200 bg-[#FAF9F6] p-4">
+              <p className="text-sm font-bold">Logo Kartu Santri (Opsional)</p>
+              <p className="mt-0.5 text-xs text-[#52525B]">
+                JPG atau PNG persegi maks 2 MB untuk header Kartu Santri
+                Sementara PDF. Jika kosong, otomatis memakai Logo Resmi
+                Pesantren.
+              </p>
+              {letterheadPdf.cardLogoUrl ? (
+                <img
+                  src={letterheadPdf.cardLogoUrl}
+                  alt="Preview logo kartu santri"
+                  width={64}
+                  height={64}
+                  className="mt-3 h-16 w-16 rounded-lg border border-zinc-200 bg-white object-contain p-1"
+                />
+              ) : null}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 text-xs font-semibold">
+                  <UploadSimple size={16} aria-hidden="true" />
+                  <span>
+                    {uploadingAsset === "cardLogoUrl"
+                      ? "Mengunggah..."
+                      : "Unggah Logo Kartu"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png"
+                    className="sr-only"
+                    onChange={(e) =>
+                      handleAssetUpload(
+                        "cardLogoUrl",
+                        e.target.files?.[0] ?? null
+                      )
+                    }
+                  />
+                </label>
+                {letterheadPdf.cardLogoUrl ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLetterheadPdf({
+                        ...letterheadPdf,
+                        cardLogoUrl: null,
+                      })
+                    }
+                    className="min-h-[42px] rounded-lg px-2.5 text-xs font-semibold text-red-700"
+                  >
+                    Hapus
+                  </button>
+                ) : null}
+              </div>
             </div>
           </div>
 

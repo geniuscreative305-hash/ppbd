@@ -226,4 +226,5 @@ ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 - 2026-12-20: Konfigurasi `drizzle.config.ts` dan `src/db/seed.ts` diperbarui untuk memuat `.env.local` terlebih dahulu (dengan fallback `.env`) agar migrasi dan seeder langsung membaca `DATABASE_URL` lokal.
 - 2026-12-20: Tautan `/admin/login` dihapus dari menu mobile & footer publik; ditambahkan rute pintu masuk panitia `/portalppdb` dan `/prtalppdb` ke `/admin`; serta penguatan visual publik (Hero Zamrud Tua bermotif geometris halus, seksi statistik `#F3EFE6`, seksi alur `#E8F3EE`, pita header sub-halaman, dan footer Zamrud Gelap `#0B3D26`).
 - 2026-12-20: Penambahan `generateMetadata()` dinamis di `src/app/layout.tsx` untuk Favicon tab browser & OpenGraph preview WhatsApp (`og:image`, `og:title`, `og:description`) dari logo CMS, sinkronisasi logo di `AdminShell` dan kartu Hero, serta `revalidatePath("/", "layout")` saat menyimpan CMS.
+- 2026-12-22: Penambahan fitur upload **Gambar Kop Surat** (`letterheadImageUrl`) dan **Logo Kartu Santri** (`cardLogoUrl`, dengan fallback ke Logo Resmi Pesantren) pada `/admin/cms` tab Kop Surat PDF serta rendering otomatis di `src/lib/pdf-generator.ts`.
 

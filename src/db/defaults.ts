@@ -49,6 +49,8 @@ export interface LetterheadPdfCms {
   signerNip: string;
   cityName: string;
   signatureUrl: string | null;
+  letterheadImageUrl: string | null;
+  cardLogoUrl: string | null;
 }
 
 export interface ContactWaCms {
@@ -176,6 +178,8 @@ export const DEFAULT_CMS_SETTINGS: AllCmsSettings = {
     signerNip: "",
     cityName: "Tasikmalaya",
     signatureUrl: null,
+    letterheadImageUrl: null,
+    cardLogoUrl: null,
   },
   contactWa: {
     committeeName: "Panitia PPDB PP Jamanis",

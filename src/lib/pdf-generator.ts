@@ -1,4 +1,11 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import {
+  PDFDocument,
+  StandardFonts,
+  rgb,
+  type PDFFont,
+  type PDFImage,
+  type PDFPage,
+} from "pdf-lib";
 import QRCode from "qrcode";
 import type { AllCmsSettings } from "@/db/defaults";
 import type {
@@ -118,7 +125,42 @@ function getVerificationUrl(token: string, origin?: string): string {
   return `${base}/verifikasi/${token}`;
 }
 
+async function embedImageFromUrl(
+  pdfDoc: PDFDocument,
+  url: string | null | undefined
+): Promise<PDFImage | null> {
+  if (!url) return null;
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return null;
+    const buffer = Buffer.from(await res.arrayBuffer());
+    if (buffer.length < 8) return null;
+
+    // Detect PNG or JPEG from magic bytes
+    if (
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47
+    ) {
+      return await pdfDoc.embedPng(buffer);
+    }
+    if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+      return await pdfDoc.embedJpg(buffer);
+    }
+
+    const contentType = res.headers.get("content-type") || "";
+    if (contentType.includes("png")) {
+      return await pdfDoc.embedPng(buffer);
+    }
+    return await pdfDoc.embedJpg(buffer);
+  } catch {
+    return null;
+  }
+}
+
 async function drawLetterhead(
+  pdfDoc: PDFDocument,
   page: PDFPage,
   cms: AllCmsSettings,
   fontBold: PDFFont,
@@ -135,6 +177,38 @@ async function drawLetterhead(
     height: 10,
     color: EMERALD,
   });
+
+  const letterheadImg = await embedImageFromUrl(
+    pdfDoc,
+    cms.letterheadPdf.letterheadImageUrl
+  );
+
+  if (letterheadImg) {
+    const maxW = width - 88;
+    const maxH = 105;
+    const scale = Math.min(maxW / letterheadImg.width, maxH / letterheadImg.height);
+    const drawW = letterheadImg.width * scale;
+    const drawH = letterheadImg.height * scale;
+    const drawX = (width - drawW) / 2;
+    const drawY = height - 22 - drawH;
+
+    page.drawImage(letterheadImg, {
+      x: drawX,
+      y: drawY,
+      width: drawW,
+      height: drawH,
+    });
+
+    const dividerY = drawY - 8;
+    page.drawLine({
+      start: { x: 44, y: dividerY },
+      end: { x: width - 44, y: dividerY },
+      thickness: 1.2,
+      color: EMERALD,
+    });
+
+    return dividerY - 22;
+  }
 
   const line1 = sanitizePdfText(cms.letterheadPdf.headerLine1);
   const line2 = sanitizePdfText(cms.letterheadPdf.headerLine2);
@@ -201,7 +275,7 @@ export async function generateBuktiPendaftaranPdf(params: {
   const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
   const { width } = page.getSize();
 
-  let y = await drawLetterhead(page, cms, fontBold, fontRegular);
+  let y = await drawLetterhead(pdfDoc, page, cms, fontBold, fontRegular);
 
   const title = "BUKTI PENDAFTARAN SANTRI BARU";
   const titleW = fontBold.widthOfTextAtSize(title, 13);
@@ -465,7 +539,7 @@ export async function generateSuratDiterimaPdf(params: {
   const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
   const { width } = page.getSize();
 
-  let y = await drawLetterhead(page, cms, fontBold, fontRegular);
+  let y = await drawLetterhead(pdfDoc, page, cms, fontBold, fontRegular);
 
   const title = "SURAT KETERANGAN DITERIMA";
   const titleW = fontBold.widthOfTextAtSize(title, 14);
@@ -682,17 +756,48 @@ export async function generateKartuSantriPdf(params: {
     color: AMBER,
   });
 
+  const cardLogoUrl = cms.letterheadPdf.cardLogoUrl || cms.siteIdentity.logoUrl;
+  const cardLogoImg = await embedImageFromUrl(pdfDoc, cardLogoUrl);
+
+  let headerTextX = 16;
+  if (cardLogoImg) {
+    const boxX = 14;
+    const boxY = cardH - 44;
+    const boxSize = 34;
+    page.drawRectangle({
+      x: boxX,
+      y: boxY,
+      width: boxSize,
+      height: boxSize,
+      color: WHITE,
+    });
+    const innerMax = 30;
+    const scale = Math.min(
+      innerMax / cardLogoImg.width,
+      innerMax / cardLogoImg.height
+    );
+    const drawW = cardLogoImg.width * scale;
+    const drawH = cardLogoImg.height * scale;
+    page.drawImage(cardLogoImg, {
+      x: boxX + (boxSize - drawW) / 2,
+      y: boxY + (boxSize - drawH) / 2,
+      width: drawW,
+      height: drawH,
+    });
+    headerTextX = 56;
+  }
+
   page.drawText(sanitizePdfText(cms.siteIdentity.institutionName.toUpperCase()), {
-    x: 16,
+    x: headerTextX,
     y: cardH - 24,
-    size: 11,
+    size: cardLogoImg ? 10.2 : 11,
     font: fontBold,
     color: WHITE,
   });
   page.drawText(
     sanitizePdfText(`KARTU SANTRI SEMENTARA • TA ${academicYear.label}`),
     {
-      x: 16,
+      x: headerTextX,
       y: cardH - 40,
       size: 8.5,
       font: fontRegular,
